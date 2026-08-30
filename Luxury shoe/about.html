@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - L'ÉLÉGANCE</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="/index.html" class="brand-logo">L'ÉLÉGANCE</a>
+        <div class="nav-links">
+          <a href="/index.html">Home</a>
+          <a href="/collections.html">Collections</a>
+          <a href="/about.html" class="active">About Us</a>
+          <a href="/contact.html">Contact</a>
+          <button class="nav-cart-btn" onclick="window.openCart()">Cart (<span class="cart-count">0</span>)</button>
+        </div>
+        <div class="mobile-menu-btn" id="mobile-menu-btn">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-content">
+        <a href="/index.html">Home</a>
+        <a href="/collections.html">Collections</a>
+        <a href="/about.html">About Us</a>
+        <a href="/contact.html">Contact</a>
+        <a href="#" onclick="window.openCart(); return false;">Cart (<span class="cart-count">0</span>)</a>
+      </div>
+    </div>
+
+    <!-- About Hero -->
+    <section class="about-hero fade-in">
+      <div class="hero-overlay" style="background-color: rgba(17,17,17,0.3)"></div>
+      <div class="hero-content" style="display: flex; height: 100%; align-items: center; justify-content: center; width: 100%;">
+        <h1 class="hero-title" style="margin: 0; text-align: center; width: 100%;">The Legacy</h1>
+      </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="section-padding">
+      <div class="container">
+        <div class="about-content text-center fade-in">
+          <p class="hero-subtitle" style="color: var(--color-gold); margin-bottom: 2rem;">Heritage & Innovation</p>
+          
+          <h3>Our Story</h3>
+          <p>Founded in the heart of Paris, L'ÉLÉGANCE was born out of a desire to redefine modern luxury. For decades, our atelier has stood as a beacon of uncompromising quality, where traditional techniques meet contemporary design. We believe that true luxury is not just about the final product, but the journey of creation—a journey that honors the past while embracing the future.</p>
+
+          <h3>Master Craftsmanship</h3>
+          <p>Every piece that bears the L'ÉLÉGANCE name is a testament to the skill of our master artisans. From the careful selection of premium hides to the final, hand-painted edge, our process is steeped in tradition. We dedicate countless hours to perfection, ensuring that each shoe and bag is not merely an accessory, but a wearable work of art.</p>
+
+          <h3>Our Philosophy</h3>
+          <p>We are driven by a singular philosophy: Exclusivity through excellence. We source only the finest, most sustainable materials from the world's most prestigious tanneries. By producing our collections in strictly limited quantities, we ensure that our creations remain as unique as the individuals who wear them.</p>
+
+          <p class="signature">L'ÉLÉGANCE</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h2 class="footer-logo">L'ÉLÉGANCE</h2>
+            <p class="footer-slogan">Redefining modern luxury, one step at a time.</p>
+          </div>
+          <div class="footer-links">
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="/collections.html">Collections</a></li>
+              <li><a href="/about.html">Our Story</a></li>
+              <li><a href="/contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-social">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+              <a href="#">Instagram</a>
+              <a href="#">Pinterest</a>
+              <a href="#">Twitter</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; <span id="year"></span> L'ÉLÉGANCE Paris. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

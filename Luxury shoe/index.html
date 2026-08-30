@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L'ÉLÉGANCE | Premium Shoes & Bags</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="/" class="brand-logo">L'ÉLÉGANCE</a>
+        <div class="nav-links">
+          <a href="/index.html" class="active">Home</a>
+          <a href="/collections.html">Collections</a>
+          <a href="/about.html">About Us</a>
+          <a href="/contact.html">Contact</a>
+          <button class="nav-cart-btn" onclick="window.openCart()">Cart (<span class="cart-count">0</span>)</button>
+        </div>
+        <div class="mobile-menu-btn" id="mobile-menu-btn">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-content">
+        <a href="/index.html">Home</a>
+        <a href="/collections.html">Collections</a>
+        <a href="/about.html">About Us</a>
+        <a href="/contact.html">Contact</a>
+        <a href="#" onclick="window.openCart(); return false;">Cart (<span class="cart-count">0</span>)</a>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content fade-in">
+        <p class="hero-subtitle">The Epitome of Luxury</p>
+        <h1 class="hero-title">Step Into Elegance</h1>
+        <a href="/collections.html" class="btn btn-primary">Explore Collections</a>
+      </div>
+    </section>
+
+    <!-- Featured Section -->
+    <section class="featured section-padding">
+      <div class="container">
+        <div class="section-header text-center fade-in">
+          <h2 class="section-title">Iconic Creations</h2>
+          <p class="section-desc">Discover our most sought-after masterpieces, crafted for those who appreciate the finest things in life.</p>
+        </div>
+        
+        <div class="grid grid-2">
+          <!-- Featured 1 -->
+          <div class="featured-card fade-in">
+            <div class="featured-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80" alt="Luxury Sneakers" class="featured-img" />
+              <div class="featured-card-overlay">
+                <a href="/collections.html" class="btn btn-outline-light">View Designer Heels</a>
+              </div>
+            </div>
+          </div>
+          <!-- Featured 2 -->
+          <div class="featured-card fade-in delay-1">
+            <div class="featured-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&w=800&q=80" alt="Premium Leather Bag" class="featured-img" />
+              <div class="featured-card-overlay">
+                <a href="/collections.html" class="btn btn-outline-light">View Luxury Bags</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Highlights -->
+    <section class="highlights section-padding bg-cream">
+      <div class="container">
+        <div class="grid grid-3">
+          <div class="highlight-item fade-in">
+            <div class="highlight-icon">✧</div>
+            <h3 class="highlight-title">Impeccable Craftsmanship</h3>
+            <p class="highlight-text">Every stitch, every fold, every contour is meticulously handcrafted by master artisans with decades of experience in the fine art of luxury shoemaking and leatherwork.</p>
+          </div>
+          <div class="highlight-item fade-in delay-1">
+            <div class="highlight-icon">✧</div>
+            <h3 class="highlight-title">Exquisite Materials</h3>
+            <p class="highlight-text">We source only the rarest, most supple leathers and premium fabrics from sustainable, highly-regarded tanneries across Europe to ensure unparalleled quality.</p>
+          </div>
+          <div class="highlight-item fade-in delay-2">
+            <div class="highlight-icon">✧</div>
+            <h3 class="highlight-title">Unrivaled Exclusivity</h3>
+            <p class="highlight-text">Our collections are produced in strictly limited quantities. Owning a piece from L'ÉLÉGANCE means joining an exclusive circle of discerning individuals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h2 class="footer-logo">L'ÉLÉGANCE</h2>
+            <p class="footer-slogan">Redefining modern luxury, one step at a time.</p>
+          </div>
+          <div class="footer-links">
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="/collections.html">Collections</a></li>
+              <li><a href="/about.html">Our Story</a></li>
+              <li><a href="/contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-social">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+              <a href="#">Instagram</a>
+              <a href="#">Pinterest</a>
+              <a href="#">Twitter</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; <span id="year"></span> L'ÉLÉGANCE Paris. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

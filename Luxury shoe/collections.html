@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Collections - L'ÉLÉGANCE</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="/index.html" class="brand-logo">L'ÉLÉGANCE</a>
+        <div class="nav-links">
+          <a href="/index.html">Home</a>
+          <a href="/collections.html" class="active">Collections</a>
+          <a href="/about.html">About Us</a>
+          <a href="/contact.html">Contact</a>
+          <button class="nav-cart-btn" onclick="window.openCart()">Cart (<span class="cart-count">0</span>)</button>
+        </div>
+        <div class="mobile-menu-btn" id="mobile-menu-btn">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-content">
+        <a href="/index.html">Home</a>
+        <a href="/collections.html">Collections</a>
+        <a href="/about.html">About Us</a>
+        <a href="/contact.html">Contact</a>
+        <a href="#" onclick="window.openCart(); return false;">Cart (<span class="cart-count">0</span>)</a>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="page-header fade-in">
+      <div class="container">
+        <h1 class="page-title">The Collections</h1>
+        <p class="section-desc">A curated selection of timeless designs, crafted to elevate your presence.</p>
+      </div>
+    </header>
+
+    <!-- Collections Content -->
+    <section class="section-padding">
+      <div class="container">
+        <div class="filters fade-in delay-1">
+          <button class="filter-btn active">All</button>
+          <button class="filter-btn">Luxury Bags</button>
+          <button class="filter-btn">Designer Heels</button>
+          <button class="filter-btn">Limited Editions</button>
+        </div>
+
+        <div class="grid grid-4" id="products-grid">
+          <!-- Products injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h2 class="footer-logo">L'ÉLÉGANCE</h2>
+            <p class="footer-slogan">Redefining modern luxury, one step at a time.</p>
+          </div>
+          <div class="footer-links">
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="/collections.html">Collections</a></li>
+              <li><a href="/about.html">Our Story</a></li>
+              <li><a href="/contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-social">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+              <a href="#">Instagram</a>
+              <a href="#">Pinterest</a>
+              <a href="#">Twitter</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; <span id="year"></span> L'ÉLÉGANCE Paris. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
