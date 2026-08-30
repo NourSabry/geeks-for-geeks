@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Dev Card Magic 🪄</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #05070a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --accent-1: #a855f7; /* Purple */
+            --accent-2: #22d3ee; /* Cyan */
+            --accent-3: #f472b6; /* Pink */
+            --text: #ffffff;
+            --text-dim: #94a3b8;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Blobs */
+        .blob {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 10s infinite alternate;
+        }
+
+        .blob-1 { top: -100px; left: -100px; animation-delay: 0s; }
+        .blob-2 { bottom: -100px; right: -100px; background: var(--accent-3); animation-delay: -5s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.2); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            padding: 40px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 0;
+            background: linear-gradient(to right, var(--accent-2), var(--accent-1), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        p.tagline {
+            color: var(--text-dim);
+            margin: 15px 0 35px 0;
+            font-size: 1.1rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 18px 20px;
+            color: white;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--accent-2);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.2);
+        }
+
+        button.magic-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px -5px rgba(168, 85, 247, 0.4);
+        }
+
+        button.magic-btn:hover {
+            transform: scale(1.02) translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(168, 85, 247, 0.6);
+        }
+
+        button.magic-btn:active { transform: scale(0.98); }
+
+        /* Loading Animation */
+        .sparkles {
+            display: none;
+            margin: 40px auto;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: var(--accent-2);
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 5px;
+            animation: bounce 0.6s infinite alternate;
+        }
+        .dot:nth-child(2) { animation-delay: 0.2s; background: var(--accent-1); }
+        .dot:nth-child(3) { animation-delay: 0.4s; background: var(--accent-3); }
+
+        @keyframes bounce {
+            to { transform: translateY(-15px); opacity: 0.5; }
+        }
+
+        #card-container {
+            margin-top: 40px;
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            animation: cardReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes cardReveal {
+            from { opacity: 0; transform: rotateX(-20deg) scale(0.9) translateY(30px); }
+            to { opacity: 1; transform: rotateX(0) scale(1) translateY(0); }
+        }
+
+        #error-card {
+            background: rgba(248, 81, 73, 0.1);
+            border: 1px solid var(--accent-3);
+            padding: 20px;
+            border-radius: 16px;
+            color: #ff9999;
+            display: none;
+            margin-top: 20px;
+        }
+
+        .share-row {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="container">
+        <h1>DevCard Magic</h1>
+        <p class="tagline">Turn your GitHub profile into a legendary card ✨</p>
+
+        <div class="input-wrapper">
+            <input type="text" id="username" placeholder="Enter GitHub Username..." spellcheck="false">
+        </div>
+
+        <button class="magic-btn" onclick="generate()" id="btn-text">Generate My Card</button>
+
+        <div class="sparkles" id="loader">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <p style="color: var(--accent-2); font-size: 0.9rem; margin-top: 15px;">Summoning the AI...</p>
+        </div>
+
+        <div id="error-card"></div>
+
+        <div id="card-container"></div>
+    </div>
+
+    <script>
+        // BACKEND_URL fallback for local dev
+        const BASE_URL = "${BACKEND_URL}".startsWith("$") ? "http://localhost:8080" : "${BACKEND_URL}";
+
+        async function generate() {
+            const input = document.getElementById('username');
+            const username = input.value.trim();
+            if (!username) return;
+
+            const loader = document.getElementById('loader');
+            const container = document.getElementById('card-container');
+            const error = document.getElementById('error-card');
+            const btn = document.getElementById('btn-text');
+
+            // Reset
+            error.style.display = 'none';
+            container.innerHTML = '';
+            loader.style.display = 'block';
+            btn.style.opacity = '0.5';
+            btn.disabled = true;
+
+            try {
+                const response = await fetch(`${BASE_URL}/generate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username })
+                });
+
+                if (!response.ok) {
+                    const data = await response.json();
+                    throw new Error(data.detail || "Couldn't find that user!");
+                }
+
+                const data = await response.json();
+                
+                loader.style.display = 'none';
+                container.innerHTML = `
+                    <div class="card-inner">
+                        ${data.html}
+                        <div class="share-row">
+                            <button class="btn-secondary" onclick="copy('${BASE_URL}${data.card_url}')">🔗 Copy Link</button>
+                            <button class="btn-secondary" onclick="download()">🖼️ Save Image</button>
+                        </div>
+                    </div>
+                `;
+            } catch (err) {
+                loader.style.display = 'none';
+                error.innerText = "❌ " + err.message;
+                error.style.display = 'block';
+            } finally {
+                btn.style.opacity = '1';
+                btn.disabled = false;
+            }
+        }
+
+        function copy(url) {
+            navigator.clipboard.writeText(url);
+            alert("Link copied to clipboard! 🚀");
+        }
+
+        function download() {
+            alert("Image download coming soon! Use the link for now. ✌️");
+        }
+
+        document.getElementById('username').addEventListener('keypress', e => e.key === 'Enter' && generate());
+    </script>
+</body>
+</html>

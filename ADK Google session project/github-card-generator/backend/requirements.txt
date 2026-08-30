@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+mcp[fastmcp]
+google-adk
+python-dotenv
+httpx
+google-genai
+jinja2

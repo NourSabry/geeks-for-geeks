@@ -1,2 +1,8 @@
 
 .DS_Store
+
+# Local env files
+.env
+**/.env
+__pycache__/
+*.pyc
